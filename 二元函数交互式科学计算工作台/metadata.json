@@ -1,0 +1,6 @@
+{
+  "name": "二元函数交互式科学计算工作台",
+  "description": "三位一体（数、形、象）的二元函数交互式科学计算工作台。提供概念树学习、极值与极限逼近动画、切片分析、梯度下降与拉格朗日乘子约束优化物理仿真、Python验证代码沙盒及AI智能诊断引擎。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
