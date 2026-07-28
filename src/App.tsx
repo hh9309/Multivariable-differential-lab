@@ -247,7 +247,7 @@ export default function App() {
     id: string;
     role: 'user' | 'assistant';
     content: string;
-    think?: string; // Optional reasoning trace for DeepSeek R1
+    think?: string; // Optional reasoning trace for DeepSeek V4 Pro
     timestamp: Date;
   }[]>([]);
   const [isChatLoading, setIsChatLoading] = useState<boolean>(false);
@@ -354,7 +354,7 @@ export default function App() {
         const systemPrompt = `你是一位顶尖的数学家、数值优化专家和高等数学教授。当前分析的二元实函数是：${selectedFn.name}，其解析式为：${selectedFn.formula}。探针当前坐标为 (x0: ${x0.toFixed(2)}, y0: ${y0.toFixed(2)})，当前函数值 f(x0, y0) = ${selectedFn.f(x0, y0).toFixed(4)}。请根据这些上下文信息，以中文专业、友好、严谨的态度，详细解答用户关于该函数的提问。`;
 
         const payload = {
-          model: 'deepseek-reasoner',
+          model: 'deepseek-v4-pro',
           messages: [
             { role: 'system', content: systemPrompt },
             ...chatMessages.filter(m => m.id !== 'welcome').map(m => ({
@@ -708,7 +708,7 @@ export default function App() {
         const url = `${baseUrl}/chat/completions`;
 
         const payload = {
-          model: 'deepseek-reasoner',
+          model: 'deepseek-v4-pro',
           messages: [
             { 
               role: 'system', 
@@ -2130,7 +2130,7 @@ export default function App() {
     ` : '';
 
     const activeModelName = apiKey 
-      ? (selectedModel === 'gemini' ? 'Google Gemini 2.5 Flash' : 'DeepSeek R1 (推理强化模型)') 
+      ? (selectedModel === 'gemini' ? 'Google Gemini 2.5 Flash' : 'DeepSeek V4 Pro (旗舰推理模型)') 
       : '本地高保真数学符号代数引擎 (离线仿真)';
 
     printWindow.document.write(`
@@ -3520,7 +3520,7 @@ export default function App() {
                 <span className="text-xs mt-0.5 font-bold">💡</span>
                 <div>
                   <p className="font-bold mb-0.5">未配置 API-Key</p>
-                  <p className="text-amber-700">已启用本地高保真离线数学引擎。若需体验 Gemini 3 Flash / DEEPSEEK r1 真实浏览器大模型诊断及提问，请点击右上角 ⚙️ 进行配置。</p>
+                  <p className="text-amber-700">已启用本地高保真离线数学引擎。若需体验 Gemini 3 Flash / DeepSeek V4 Pro 真实浏览器大模型诊断及提问，请点击右上角 ⚙️ 进行配置。</p>
                 </div>
               </div>
             )}
@@ -3589,7 +3589,7 @@ export default function App() {
                             : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                         }`}
                       >
-                        DEEPSEEK r1
+                        DEEPSEEK v4 pro
                       </button>
                     </div>
                   </div>
@@ -3702,11 +3702,11 @@ export default function App() {
                           ? 'bg-blue-600 text-white rounded-tr-xs shadow-xs' 
                           : 'bg-slate-100 text-slate-800 rounded-tl-xs border border-slate-200/60'
                       }`}>
-                        {/* DeepSeek R1 reasoning trace */}
+                        {/* DeepSeek V4 Pro reasoning trace */}
                         {msg.think && (
                           <details className="mb-2 bg-white/50 border border-slate-200/50 rounded-lg p-2 text-[10px] text-slate-500 font-mono">
                             <summary className="cursor-pointer font-bold select-none text-slate-600 hover:text-blue-600 transition-colors">
-                              🔍 展开 DeepSeek R1 思考过程
+                              🔍 展开 DeepSeek V4 Pro 思考过程
                             </summary>
                             <p className="mt-1 whitespace-pre-wrap leading-normal border-t border-slate-200/50 pt-1 text-slate-500 italic">
                               {msg.think}
@@ -3716,7 +3716,7 @@ export default function App() {
                         <p className="whitespace-pre-wrap">{msg.content}</p>
                       </div>
                       <span className="text-[9px] text-slate-400 mt-1 px-1">
-                        {msg.role === 'user' ? '您' : selectedModel === 'gemini' ? 'gemini 3 flash' : 'DEEPSEEK r1'} · {msg.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                        {msg.role === 'user' ? '您' : selectedModel === 'gemini' ? 'gemini 3 flash' : 'DEEPSEEK v4 pro'} · {msg.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                       </span>
                     </div>
                   ))}
@@ -3895,7 +3895,7 @@ export default function App() {
         }
 
         const activeModelName = apiKey 
-          ? (selectedModel === 'gemini' ? 'Google Gemini 2.5 Flash' : 'DeepSeek R1') 
+          ? (selectedModel === 'gemini' ? 'Google Gemini 2.5 Flash' : 'DeepSeek V4 Pro') 
           : '本地代数引擎';
 
         const pyScript = generatePythonScript(selectedFn, x0, y0);
